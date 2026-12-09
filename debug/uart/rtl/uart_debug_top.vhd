@@ -3,6 +3,7 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
 library DEBUG_LIB;
+use DEBUG_LIB.debug_pkg.all; 
 
 entity uart_debug_top is
     generic(
@@ -16,7 +17,7 @@ entity uart_debug_top is
         clk : in std_logic;
         rst : in std_logic;
 
-        data_reg : in std_logic_vector(G_N_MSG*G_DEBUG_WIDTH-1 downto 0); 
+        data_reg : in slv_array(G_N_MSG-1 downto 0)(G_DEBUG_WIDTH-1 downto 0); 
         
         txd      : out std_logic
     );
