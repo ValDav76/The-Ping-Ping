@@ -13,11 +13,11 @@ use DEBUG_LIB.debug_pkg.all;
 
 entity top_ping_ping is
     generic(
-        G_SIM : boolean := true
-    )
+        G_SIM : boolean := false
+    ); 
     port(
         clk_12mhz   : in std_logic;
-        arst_n      : in std_logic; 
+        arst      : in std_logic; 
 
         sda         : inout std_logic;
         scl         : inout std_logic;
@@ -59,6 +59,10 @@ architecture rtl of top_ping_ping is
     
     signal s_err_init   : std_logic;
     signal s_done_init  : std_logic;
+    
+    signal s_debug_status : std_logic_vector(31 downto 0);
+    
+    signal arst_n         : std_logic;
 
 begin
     
@@ -74,6 +78,8 @@ begin
         rst_12m288  => s_rst_12m288,  
         clk_12m288  => s_clk_12m288
     );
+    
+    arst_n <= arst;
 
     i_top_cs4272 : entity cs4272_controler.top_cs4272
     port map(
@@ -94,13 +100,16 @@ begin
         sda_oe      => s_sda_oe,
 
         -- I2S CS4272 interface
+        rst_12m288  => s_rst_12m288,
         CS_RSTN     => CS_RSTN, 
-        MCLK        => I2S_MCLK, -- Master clock
+        MCLK        => s_clk_12m288, -- Master clock
         LRCK        => I2S_LRCK, -- Left Right clock
         SCLK        => I2S_SCLK, -- serial data clock
-        CS_SDIN     => I2S_SDIN, 
-        CS_SDOUT    => I2S_SDOUT
+        CS_SDIN     => I2S_SDOUT, 
+        CS_SDOUT    => I2S_SDIN
     );
+
+    I2S_MCLK <= s_clk_12m288;
 
     -- I2C tristate
     scl <= s_scl_o when s_scl_oe = '0' else 'Z';
@@ -132,12 +141,13 @@ begin
         rst => s_rst_100m,
         
         data_reg(0) => (7 downto 0 => '0') & X"FACADE",
-        data_reg(1) => std_logic_vector(s_time_now_us)(31 downto 0),
-        data_reg(2) => (31 downto 2) & s_err_init & s_done_init,
+        data_reg(1) => std_logic_vector(s_time_now_us(31 downto 0)),
+        data_reg(2) => s_debug_status,
         
         txd         => TX
     );
 
+    s_debug_status <= (31 downto 2 => '0') & s_err_init & s_done_init;
 
 
 end rtl; 

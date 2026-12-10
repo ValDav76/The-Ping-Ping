@@ -49,6 +49,7 @@ entity top_cs4272 is
         sda_oe      : out std_logic;
 
         -- I2S CS4272 interface
+        rst_12m288  : in std_logic;
         CS_RSTN     : out std_logic;
         MCLK        : in std_logic; -- Master clock
         LRCK        : out std_logic; -- Left Right clock
@@ -75,6 +76,9 @@ architecture rtl of top_cs4272 is
     signal s_rd_data    : std_logic_vector(7 downto 0);
     signal s_err        : std_logic; 
 
+    signal stable_ff_1  : std_logic;
+    signal stable_ff_2  : std_logic;
+
 
 
 begin
@@ -89,7 +93,7 @@ begin
         clk => clk, 
         rst => rst,
         time_now_us     => unsigned(time_now_us),
-        I2S_clk_stable  => s_I2S_clk_stable, 
+        I2S_clk_stable  => stable_ff_2, 
         CS_rst_n        => CS_RSTN, 
         err_init        => err_init, 
         done_init       => s_done_init,
@@ -107,11 +111,22 @@ begin
     i_i2s_clk : entity i2s_lib.i2s_clk
     port map(
         MCLK    => MCLK,
-        rst     => rst,
+        rst     => rst_12m288,
         LRCK    => LRCK,
         SCLK    => SCLK,
         stable  => s_I2S_clk_stable
     );
+
+    p_stable_sync : process(clk, rst)
+    begin
+        if rst = '1' then 
+            stable_ff_1 <= '0'; 
+            stable_ff_2 <= '0';
+        elsif rising_edge(clk) then 
+            stable_ff_1 <= s_I2S_clk_stable;
+            stable_ff_2 <= stable_ff_1;
+        end if;
+    end process p_stable_sync;
 
     i_i2c : entity I2C_LIB.top_i2c_seq
     port map(
