@@ -76,9 +76,14 @@ architecture rtl of top_cs4272 is
     signal s_rd_data    : std_logic_vector(7 downto 0);
     signal s_err        : std_logic; 
 
+
+
     signal stable_ff_1  : std_logic;
     signal stable_ff_2  : std_logic;
 
+    attribute ASYNC_REG : string;
+    attribute ASYNC_REG of stable_ff_1 : signal is "TRUE";
+    attribute ASYNC_REG of stable_ff_2 : signal is "TRUE";
 
 
 begin
