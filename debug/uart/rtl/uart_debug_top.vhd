@@ -39,7 +39,7 @@ architecture rtl of uart_debug_top is
     signal s_tvalid : std_logic;
     signal s_tready : std_logic;
 
-    signal data_reg_latched : std_logic_vector(G_N_MSG*G_DEBUG_WIDTH-1 downto 0);
+    signal data_reg_latched : std_logic_vector(G_DEBUG_WIDTH-1 downto 0);
 
 begin 
 
@@ -77,9 +77,9 @@ begin
 
                     if cnt_gap_msg = G_GAP_MSG_DIV-1 then
                         cnt_gap_msg      <= 0;
-                        data_reg_latched <= data_reg;
                         cnt_send_msg     <= 0;
                         cnt_byte         <= 0;
+                        data_reg_latched <= data_reg(0);
                         send_msg_fsm     <= SEND;
                     else
                         cnt_gap_msg <= cnt_gap_msg + 1;
@@ -87,9 +87,9 @@ begin
 
                 when SEND =>
                     s_tdata <= data_reg_latched(
-                        (cnt_send_msg+1)*G_DEBUG_WIDTH - 1 - cnt_byte*8
+                        G_DEBUG_WIDTH - 1 - cnt_byte*8
                         downto
-                        (cnt_send_msg+1)*G_DEBUG_WIDTH - 8 - cnt_byte*8
+                        G_DEBUG_WIDTH - 8 - cnt_byte*8
                     );
 
                     s_tvalid <= '1';
@@ -107,6 +107,7 @@ begin
                                 send_msg_fsm <= IDLE;
                             else
                                 cnt_send_msg <= cnt_send_msg + 1;
+                                data_reg_latched <= data_reg(cnt_send_msg + 1);
                                 send_msg_fsm <= SEND;
                             end if;
 
