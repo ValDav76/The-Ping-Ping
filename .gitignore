@@ -4,6 +4,9 @@ make_simu/
 __pycache__/
 *.pyc
 .pytest_cache/
+build/
+dist/
+*.egg-info/
 
 # Cocotb
 results.xml

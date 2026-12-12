@@ -40,10 +40,12 @@ the adjacent `wrapper_top_i2c_seq.vhd`.
 ## Requirements
 
 Install the Python dependencies and make sure GHDL is installed and available
-on `PATH`:
+on `PATH`. Install the project in editable mode to add its commands to the
+active Python environment:
 
 ```bash
 python3 -m pip install -r requirements.txt
+python3 -m pip install -e .
 ```
 
 ## Generate and run testbenches
@@ -52,13 +54,13 @@ From the repository root, generate a Makefile for every entry in
 `project.yaml`:
 
 ```bash
-python3 script/gen_simu.py
+gen-simu
 ```
 
 You can also pass a different project YAML file:
 
 ```bash
-python3 script/gen_simu.py path/to/project.yaml
+gen-simu path/to/project.yaml
 ```
 
 The generated Makefiles are written to `make_simu/<simulation-name>/`. Run a
@@ -78,12 +80,12 @@ Generate `.library_mapping.xml` from all VHDL sources and library assignments
 in `project.yaml`:
 
 ```bash
-python3 script/gen_library_mapping.py
+gen-library-mapping
 ```
 
 The mapping is written next to the YAML file. Pass another YAML file to
 generate its mapping alongside it:
 
 ```bash
-python3 script/gen_library_mapping.py path/to/project.yaml
+gen-library-mapping path/to/project.yaml
 ```
