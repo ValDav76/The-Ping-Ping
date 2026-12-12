@@ -11,7 +11,8 @@
 │       ├── i2c_seq_tb.py
 │       └── wrapper_top_i2c_seq.vhd
 ├── script/
-│   └── gen_simu.py       # Generates one Cocotb Makefile per simulation
+│   ├── gen_simu.py       # Generates one Cocotb Makefile per simulation
+│   └── gen_library_mapping.py  # Generates the Sigasi library mapping
 └── make_simu/             # Generated Makefiles and simulation build output
     └── <simulation>/
         └── Makefile
@@ -70,3 +71,19 @@ make -C make_simu/i2c_seq_tb
 
 Regenerate the Makefiles after changing `project.yaml` or adding a testbench.
 Do not edit the generated Makefiles manually.
+
+## Generate the Sigasi library mapping
+
+Generate `.library_mapping.xml` from all VHDL sources and library assignments
+in `project.yaml`:
+
+```bash
+python3 script/gen_library_mapping.py
+```
+
+The mapping is written next to the YAML file. Pass another YAML file to
+generate its mapping alongside it:
+
+```bash
+python3 script/gen_library_mapping.py path/to/project.yaml
+```
