@@ -1,49 +1,72 @@
-# README IS OBSOLETE FOR NOW ! (Modifiction incoming)
+# The Ping Ping
 
-# Projet FPGA
-
-## Arborescence
+## Repository layout
 
 ```text
 .
-├── project.ini
-├── README.md
-├── rtl/
-│   └── components/
-│       ├── cs4272_controler/doc/
-│       ├── i2c_core/
-│       │   ├── doc/
-│       │   └── rtl/
-│       └── system_timer/rtl/
-└── sim/
-    ├── Makefile
-    └── cocotb/
-        └── system_timer/
-            ├── Makefile
-            └── test_system_timer.py
+├── project.yaml          # HDL sources, libraries, and simulation settings
+├── rtl/                  # Design VHDL, organized by block
+├── sim/                  # Cocotb tests and simulation-specific VHDL
+│   └── I2C/
+│       ├── i2c_seq_tb.py
+│       └── wrapper_top_i2c_seq.vhd
+├── script/
+│   └── gen_simu.py       # Generates one Cocotb Makefile per simulation
+└── make_simu/             # Generated Makefiles and simulation build output
+    └── <simulation>/
+        └── Makefile
 ```
 
-- **`rtl/components/`** contient les blocs matériels indépendants et leur
-  documentation.
-- **`sim/cocotb/<composant>/`** regroupe le test et le Makefile de simulation
-  propres à chaque composant.
-- **`sim/Makefile`** lance les tests de tous les composants.
-- **`project.ini`** décrit la configuration d’exemple du test `system_timer`.
+Each testbench lives in a directory under `sim/`. It contains a Python Cocotb
+module and may also contain VHDL files required only by that testbench. A
+simulation directory does not need its own Makefile.
 
-## Lancer le test du timer
+`project.yaml` describes the VHDL sources and their libraries:
 
-Avec GHDL et cocotb installés, depuis la racine du projet :
+- `sources_hdl.common` lists sources shared by simulations.
+- `sources_hdl.simulation` lists simulation-specific HDL sources.
+- `sources_hdl.synthesis` lists synthesis sources; the Cocotb Makefile
+  generator does not include this group.
+- `simulation` configures each testbench's name, top-level VHDL entity, and
+  optional top-level library.
+
+The generator locates the Python module under `sim/` using the configured
+`module` name, which defaults to the simulation `name`. Any `.vhd` files in
+that module's directory are added to the generated Makefile automatically.
+For example, the `i2c_seq_tb` configuration uses `sim/I2C/i2c_seq_tb.py` and
+the adjacent `wrapper_top_i2c_seq.vhd`.
+
+## Requirements
+
+Install the Python dependencies and make sure GHDL is installed and available
+on `PATH`:
 
 ```bash
-make -C sim/cocotb/system_timer
+python3 -m pip install -r requirements.txt
 ```
 
-Pour enregistrer une waveform au format VCD :
+## Generate and run testbenches
+
+From the repository root, generate a Makefile for every entry in
+`project.yaml`:
 
 ```bash
-make -C sim/cocotb/system_timer WAVES=1
+python3 script/gen_simu.py
 ```
 
-Le fichier est généré dans
-`sim/cocotb/system_timer/sim_build/system_timer.vcd`. La commande
-`make -C sim WAVES=1` lance tous les tests avec waveforms.
+You can also pass a different project YAML file:
+
+```bash
+python3 script/gen_simu.py path/to/project.yaml
+```
+
+The generated Makefiles are written to `make_simu/<simulation-name>/`. Run a
+testbench with `make -C` and its generated directory. For the configured
+`i2c_seq_tb` test:
+
+```bash
+make -C make_simu/i2c_seq_tb
+```
+
+Regenerate the Makefiles after changing `project.yaml` or adding a testbench.
+Do not edit the generated Makefiles manually.

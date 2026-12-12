@@ -190,8 +190,8 @@ def main():
         "project_yaml",
         nargs="?",
         type=Path,
-        default=Path("project.yaml"),
-        help="project YAML input (default: project.yaml)",
+        default=Path(__file__).resolve().parent.parent / "project.yaml",
+        help="project YAML input (default: project.yaml at the project root)",
     )
     args = parser.parse_args()
     project_file = args.project_yaml.resolve()
