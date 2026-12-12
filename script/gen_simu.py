@@ -2,7 +2,9 @@
 """Generate one cocotb Makefile per simulation in a project YAML file."""
 
 import argparse
+import math
 import re
+import shlex
 import sys
 from pathlib import Path
 
@@ -68,6 +70,36 @@ def simulation_directory(project_root, module):
     return matches[0]
 
 
+def simulation_generics(simulation, name):
+    generics = simulation.get("generics", {})
+    if not isinstance(generics, dict):
+        raise ValueError(f"simulation '{name}' has invalid 'generics'")
+
+    arguments = []
+    for generic, value in generics.items():
+        if not isinstance(generic, str) or not LIBRARY_NAME.fullmatch(generic):
+            raise ValueError(f"simulation '{name}' has an invalid generic name")
+
+        if isinstance(value, bool):
+            value_text = str(value).lower()
+        elif isinstance(value, int):
+            value_text = str(value)
+        elif isinstance(value, float) and math.isfinite(value):
+            value_text = str(value)
+        elif isinstance(value, str) and not any(
+            character in value for character in ("\n", "\r", "\0", "$", "#")
+        ):
+            value_text = value
+        else:
+            raise ValueError(
+                f"simulation '{name}' has an invalid value for generic '{generic}'"
+            )
+
+        arguments.append(shlex.quote(f"-g{generic}={value_text}"))
+
+    return arguments
+
+
 def makefile_content(simulation, sources, project_root, simulation_dir):
     grouped_sources = {}
     for library, file_path in sources:
@@ -101,6 +133,7 @@ def makefile_content(simulation, sources, project_root, simulation_dir):
         or "\r" in module
     ):
         raise ValueError(f"simulation '{name}' has an invalid 'module'")
+    generic_arguments = simulation_generics(simulation, name)
 
     local_library = top_library or "work"
     source_paths = {
@@ -145,10 +178,12 @@ def makefile_content(simulation, sources, project_root, simulation_dir):
     )
     if top_library:
         lines.append(f"TOPLEVEL_LIBRARY = {top_library}")
+    lines.extend([f"MODULE = {module}", ""])
+    lines.extend(f"SIM_ARGS += {argument}" for argument in generic_arguments)
+    if generic_arguments:
+        lines.append("")
     lines.extend(
         [
-            f"MODULE = {module}",
-            "",
             "EXTRA_ARGS += --std=08",
             "",
             "include $(shell cocotb-config --makefiles)/Makefile.sim",

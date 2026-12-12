@@ -46,13 +46,16 @@ sources_hdl:
     - file: rtl/cs4272_controler/top_cs4272.vhd
       library: CS4272_LIB
 
-    - file: rtl/uart/baud_gen.vhd
+    - file: rtl/debug/debug_pkg.vhd
       library: DEBUG_LIB
 
-    - file: rtl/uart/uart_tx.vhd
+    - file: rtl/debug/uart/baud_gen.vhd
       library: DEBUG_LIB
 
-    - file: rtl/uart/uart_debug_top.vhd
+    - file: rtl/debug/uart/uart_tx.vhd
+      library: DEBUG_LIB
+
+    - file: rtl/debug/uart/uart_debug_top.vhd
       library: DEBUG_LIB
 
     - file: rtl/top/top_ping_ping.vhd
@@ -65,7 +68,7 @@ sources_hdl:
     - file: sim/I2C/wrapper_top_i2c_seq.vhd
       library: I2C_LIB
 
-    - file: sim/uart/wrapper_uart_debug_tb.vhd
+    - file: sim/uart_debug_tb/wrapper_uart_debug_tb.vhd
       library: DEBUG_LIB
 
   synthesis:
@@ -76,6 +79,14 @@ simulation:
   - name: i2c_seq_tb
     top: tb_top_i2c_seq
     top_lib: I2C_LIB
+
+
+  - name: uart_debug_tb
+    top: wrapper_uart_debug_tb
+    top_lib: DEBUG_LIB
+
+    generics:
+      G_GAP_MSG_DIV: 10000
 
 constraints:
   - cmod_a7.xdc

@@ -29,7 +29,19 @@ simulation directory does not need its own Makefile.
 - `sources_hdl.synthesis` lists synthesis sources; the Cocotb Makefile
   generator does not include this group.
 - `simulation` configures each testbench's name, top-level VHDL entity, and
-  optional top-level library.
+  optional top-level library and generic overrides.
+
+For example, generic overrides on a testbench top are declared under that
+simulation and passed to GHDL when the generated Makefile runs:
+
+```yaml
+simulation:
+  - name: uart_debug_tb
+    top: wrapper_uart_debug_tb
+    top_lib: DEBUG_LIB
+    generics:
+      G_GAP_MSG_DIV: 10000
+```
 
 The generator locates the Python module under `sim/` using the configured
 `module` name, which defaults to the simulation `name`. Any `.vhd` files in

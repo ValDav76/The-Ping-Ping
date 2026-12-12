@@ -5,6 +5,9 @@ use ieee.numeric_std.all;
 library DEBUG_LIB;
 
 entity wrapper_uart_debug_tb is
+    generic(
+        G_GAP_MSG_DIV : integer := 10_000_000
+    ); 
     port(
         clk : in std_logic;
         rst : in std_logic;
@@ -21,7 +24,7 @@ begin
         GC_CLK_FREQ     => 100_000_000,
         G_DEBUG_WIDTH   => 32,
         G_N_MSG         => 3,
-        G_GAP_MSG_DIV   => 10_000_000
+        G_GAP_MSG_DIV   => G_GAP_MSG_DIV
     )
     port map(
         clk => clk,
