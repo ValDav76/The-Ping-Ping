@@ -71,6 +71,9 @@ sources_hdl:
     - file: sim/uart_debug_tb/wrapper_uart_debug_tb.vhd
       library: DEBUG_LIB
 
+    - file: sim/top_cs4272_tb/wrapper_top_cs4272.vhd
+      library: CS4272_LIB
+
   synthesis:
     - file: rtl/clock/mmcm_clock.vhd
       library: CLK_LIB
@@ -84,9 +87,13 @@ simulation:
   - name: uart_debug_tb
     top: wrapper_uart_debug_tb
     top_lib: DEBUG_LIB
-
     generics:
       G_GAP_MSG_DIV: 10000
+  
+  - name: top_cs4272_tb
+    top: wrapper_top_cs4272
+    top_lib: CS4272_LIB
+
 
 constraints:
   - cmod_a7.xdc
