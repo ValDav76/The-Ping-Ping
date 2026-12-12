@@ -28,17 +28,17 @@ begin
     p_gen_12m288 : process
     begin 
         clk_12m288 <= '0';
-        wait for 81.38 ns; 
+        wait for 40.69 ns; 
         clk_12m288 <= '1';
-        wait for 81.38 ns;  
+        wait for 40.69 ns;  
     end process; 
 
     p_gen_100m : process
     begin 
         clk_100m <= '0';
-        wait for 10 ns; 
+        wait for 5 ns; 
         clk_100m <= '1';
-        wait for 10 ns;  
+        wait for 5 ns;  
     end process; 
 
 end rtl; 

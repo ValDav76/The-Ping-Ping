@@ -94,6 +94,13 @@ simulation:
     top: wrapper_top_cs4272
     top_lib: CS4272_LIB
 
+  - name: ping_ping_top_uart
+    top: top_ping_ping
+    top_lib: PING_PING_LIB
+    generics:
+      G_SIM: true
+      G_CAP_MSG_DEBUG: 10000
+
 
 constraints:
   - cmod_a7.xdc

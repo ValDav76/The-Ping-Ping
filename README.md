@@ -83,6 +83,12 @@ testbench with `make -C` and its generated directory. For the configured
 make -C make_simu/i2c_seq_tb
 ```
 
+The full `top_ping_ping` UART test receives 30 groups of three 32-bit messages:
+
+```bash
+make -C make_simu/ping_ping_top_uart
+```
+
 Regenerate the Makefiles after changing `project.yaml` or adding a testbench.
 Do not edit the generated Makefiles manually.
 

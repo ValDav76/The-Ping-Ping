@@ -13,7 +13,8 @@ use DEBUG_LIB.debug_pkg.all;
 
 entity top_ping_ping is
     generic(
-        G_SIM : boolean := false
+        G_SIM           : boolean := false;
+        G_CAP_MSG_DEBUG : integer := 10_000
     ); 
     port(
         clk_12mhz   : in std_logic;
@@ -134,7 +135,7 @@ begin
         GC_CLK_FREQ     => 100_000_000,
         G_DEBUG_WIDTH   => 32,
         G_N_MSG         => 3,
-        G_GAP_MSG_DIV   => 10_000_000
+        G_GAP_MSG_DIV   => G_CAP_MSG_DEBUG
     )
     port map(
         clk => s_clk_100m,
