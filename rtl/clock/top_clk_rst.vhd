@@ -30,30 +30,16 @@ begin
     clk_100m    <= s_clk_100m;
     clk_12m288  <= s_clk_12m288;
     
-    -- rtl_mmcm : if G_SIM = false generate
-    --     i_mmcm_clk : entity CLK_LIB.mmcm_clock
-    --     port map(
-    --         clk_in      => clk_12m, 
-    --         rst         => s_mmcm_rst,
+    i_mmcm_clk : entity CLK_LIB.mmcm_clock
+    port map(
+        clk_in      => clk_12m, 
+        rst         => s_mmcm_rst,
 
-    --         clk_12m288  => s_clk_12m288,
-    --         clk_100m    => s_clk_100m,
-    --         locked      => s_locked
-    --     );
-    -- end generate rtl_mmcm; 
+        clk_12m288  => s_clk_12m288,
+        clk_100m    => s_clk_100m,
+        locked      => s_locked
+    );
 
-    sim_mmcm : if G_SIM generate
-        i_mmcm_clk : entity CLK_LIB.mmcm_clock_sim
-        port map(
-            clk_in      => clk_12m, 
-            rst         => s_mmcm_rst,
-
-            clk_12m288  => s_clk_12m288,
-            clk_100m    => s_clk_100m,
-            locked      => s_locked
-        );
-    end generate sim_mmcm; 
-    
     i_rst_ctrl : entity CLK_LIB.reset_ctrl
     port map(
         reset_n     => arst_n,

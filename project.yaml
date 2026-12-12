@@ -1,0 +1,81 @@
+
+project:
+  name: The-Ping-Ping
+  standard: "08"
+  top: ping_ping_top
+
+sources_hdl:
+
+  common:
+    - file: rtl/top/ping_ping_pkg.vhd
+      library: PING_PING_LIB
+
+    - file: rtl/I2C/i2c_core/i2c_master_bit_ctrl.vhd
+      library: I2C_LIB
+
+    - file: rtl/I2C/i2c_core/i2c_master_byte_ctrl.vhd
+      library: I2C_LIB
+
+    - file: rtl/I2C/i2c_core/i2c_master_top.vhd
+      library: I2C_LIB
+
+    - file: rtl/I2C/I2C_pkg.vhd
+      library: I2C_LIB
+
+    - file: rtl/I2C/i2c_seq/i2c_sequencer.vhd
+      library: I2C_LIB
+
+    - file: rtl/I2C/top_i2c_seq.vhd
+      library: I2C_LIB
+
+    - file: rtl/clock/reset_ctrl.vhd
+      library: CLK_LIB
+
+    - file: rtl/clock/top_clk_rst.vhd
+      library: CLK_LIB
+
+    - file: rtl/I2S/I2S_CLK/i2s_clk.vhd
+      library: I2S_LIB
+
+    - file: rtl/system_timer/system_timer.vhd
+      library: SYSTEM_TIMER_LIB
+
+    - file: rtl/cs4272_controler/CS4272_init.vhd
+      library: CS4272_LIB
+
+    - file: rtl/cs4272_controler/top_cs4272.vhd
+      library: CS4272_LIB
+
+    - file: rtl/uart/baud_gen.vhd
+      library: DEBUG_LIB
+
+    - file: rtl/uart/uart_tx.vhd
+      library: DEBUG_LIB
+
+    - file: rtl/uart/uart_debug_top.vhd
+      library: DEBUG_LIB
+
+    - file: rtl/top/top_ping_ping.vhd
+      library: PING_PING_LIB
+
+  simulation:
+    - file: rtl/clock/mmcm_clock_sim.vhd
+      library: CLK_LIB
+
+    - file: sim/I2C/wrapper_top_i2c_seq.vhd
+      library: I2C_LIB
+
+    - file: sim/uart/wrapper_uart_debug_tb.vhd
+      library: DEBUG_LIB
+
+  synthesis:
+    - file: rtl/clock/mmcm_clock.vhd
+      library: CLK_LIB
+
+simulation:
+  - name: i2c_seq_tb
+    top: tb_top_i2c_seq
+    top_lib: I2C_LIB
+
+constraints:
+  - cmod_a7.xdc

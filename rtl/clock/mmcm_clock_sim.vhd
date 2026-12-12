@@ -1,7 +1,7 @@
 library ieee;
 use ieee.std_logic_1164.all;
 
-entity mmcm_clock_sim is
+entity mmcm_clock is
     port (
         clk_in       : in  std_logic;
         rst          : in  std_logic;
@@ -11,9 +11,9 @@ entity mmcm_clock_sim is
 
         locked       : out std_logic
     );
-end entity mmcm_clock_sim;
+end entity mmcm_clock;
 
-architecture sim of mmcm_clock_sim is 
+architecture rtl of mmcm_clock is 
 begin 
 
     p_gen_locked : process
@@ -41,4 +41,4 @@ begin
         wait for 10 ns;  
     end process; 
 
-end sim; 
+end rtl; 

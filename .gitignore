@@ -1,5 +1,6 @@
 # Python
 .venv/
+./make_simu
 __pycache__/
 *.pyc
 .pytest_cache/
@@ -18,3 +19,7 @@ sim_build/
 *.fst.gz
 e~*
 work-obj*.cf
+
+#sigasi
+./.project
+./.library_mapping.xml

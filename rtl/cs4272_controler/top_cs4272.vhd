@@ -5,7 +5,7 @@ use ieee.numeric_std.all;
 library ping_ping_lib;
 use ping_ping_lib.ping_ping_pkg.all; 
 
-library cs4272_controler; 
+library CS4272_LIB;
 
 library I2C_LIB;
 
@@ -93,7 +93,7 @@ begin
     -- TEMPORAIRE
     CS_SDIN <= '1';
 
-    i_cs4272_init : entity cs4272_controler.CS4272_init
+    i_cs4272_init : entity CS4272_LIB.CS4272_init
     port map(
         clk => clk, 
         rst => rst,

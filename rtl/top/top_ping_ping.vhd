@@ -3,7 +3,7 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
 library CLK_LIB;
-library cs4272_controler;
+library CS4272_LIB;
 library system_timer_lib;
 
 library DEBUG_LIB;
@@ -81,7 +81,7 @@ begin
     
     arst_n <= arst;
 
-    i_top_cs4272 : entity cs4272_controler.top_cs4272
+    i_top_cs4272 : entity CS4272_LIB.top_cs4272
     port map(
         clk => s_clk_100m,
         rst => s_rst_100m,

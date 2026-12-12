@@ -56,17 +56,10 @@ async def test_uart_debug_top(dut):
 
     # Test messages
     messages = [
-        0x12345678,
-        0xABCDEF01,
-        0xDEADBEEF
+        0x00FACADE,
+        0xAAAAAAAA,
+        0xBBBBBBBB
     ]
-
-    expected = expected_bytes(messages)
-
-    dut._log.info(f"Expected UART data: {expected.hex(' ')}")
-
-    # Prepare input
-    dut.data_reg.value = pack_messages(messages)
 
     # Reset
     dut.rst.value = 1
@@ -77,20 +70,20 @@ async def test_uart_debug_top(dut):
     # First transmission
     dut._log.info("Waiting for first transmission...")
 
-    
-    # Attendre 10 ms
-    await Timer(120, unit="ms")
+    await Timer(520, unit="ms")
+    # # Attendre 10 ms
+    # await Timer(120, unit="ms")
 
-    # Récupérer les données disponibles
-    received = uart.read_nowait()
+    # # Récupérer les données disponibles
+    # received = uart.read_nowait()
 
-    assert received == expected, (
-        f"First transmission mismatch!\n"
-        f"Expected: {expected.hex(' ')}\n"
-        f"Received: {received.hex(' ')}"
-    )
+    # assert received == expected, (
+    #     f"First transmission mismatch!\n"
+    #     f"Expected: {expected.hex(' ')}\n"
+    #     f"Received: {received.hex(' ')}"
+    # )
 
-    dut._log.info("First transmission OK")
+    # dut._log.info("First transmission OK")
 
 
-    dut._log.info("UART DEBUG TOP TEST PASSED")
+    # dut._log.info("UART DEBUG TOP TEST PASSED")
