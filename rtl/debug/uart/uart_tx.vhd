@@ -28,6 +28,8 @@ architecture rtl of uart_tx is
 
   type t_uart_tx_fsm is (ST_IDLE, ST_TRANSMIT);
   signal fsm_state : t_uart_tx_fsm;
+  
+  signal s_tready : std_logic;
 
 begin
 
@@ -54,8 +56,8 @@ begin
           bit_counter <= 0;
 
           -- AXI-S handshake done?
-          if s_axis_transmit_tready = '1' and s_axis_transmit_tvalid = '1' then
-            s_axis_transmit_tready    <= '0';
+          if s_tready = '1' and s_axis_transmit_tvalid = '1' then
+            s_tready    <= '0';
             transmit_data(0)          <= '0';                    -- Start bit
 
             -- Data bits
@@ -68,7 +70,7 @@ begin
             baud_gen_enable           <= '1';
             fsm_state                 <= ST_TRANSMIT;
           else
-            s_axis_transmit_tready <= '1';
+            s_tready <= '1';
           end if;
 
         when ST_TRANSMIT =>
@@ -89,12 +91,12 @@ begin
 
       if rst = '1' then
         fsm_state              <= ST_IDLE;
-        s_axis_transmit_tready <= '0';
+        s_tready               <= '0';
         baud_gen_enable        <= '0';
         txd                    <= '1';
       end if;
     end if;
   end process p_uart_tx_fsm;
 
-
+  s_axis_transmit_tready <= s_tready;
 end architecture rtl;

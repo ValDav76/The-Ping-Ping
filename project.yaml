@@ -62,7 +62,7 @@ sources_hdl:
       library: PING_PING_LIB
 
   simulation:
-    - file: rtl/clock/mmcm_clock_sim.vhd
+    - file: sim/sim_model/mmcm_clock_sim.vhd
       library: CLK_LIB
 
     - file: sim/I2C/wrapper_top_i2c_seq.vhd

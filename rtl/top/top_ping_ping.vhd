@@ -80,7 +80,7 @@ begin
         clk_12m288  => s_clk_12m288
     );
     
-    arst_n <= arst;
+    arst_n <= not(arst);
 
     i_top_cs4272 : entity CS4272_LIB.top_cs4272
     port map(

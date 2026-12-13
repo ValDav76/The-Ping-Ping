@@ -37,6 +37,7 @@ architecture rtl of CS4272_init is
     type t_fsm_state is ( 
         WAIT_STABLE,
         BRING_RESET,
+        WAIT_BRING_RST,
         SEND_CTRL_PORT_MODE_ENABLE,
         WAIT_CTRL_PORT_MODE_ENABLE,
         ERROR_INIT, 
@@ -48,6 +49,8 @@ architecture rtl of CS4272_init is
 
     signal stable_ff1 : std_logic;
     signal stable_ff2 : std_logic;
+
+    signal wait_cnt : integer range 0 to 63;
 begin 
 
     p_stable_sync : process(clk) 
@@ -74,6 +77,8 @@ begin
                 done_init <= '0'; 
                 err_init  <= '0';
 
+                wait_cnt <= 0;
+
             else 
                 req <= '0'; 
 
@@ -85,7 +90,16 @@ begin
 
                     when BRING_RESET => 
                         CS_rst_n <= '1';
-                        fsm <= SEND_CTRL_PORT_MODE_ENABLE;
+                        fsm <= WAIT_BRING_RST;
+
+                    when WAIT_BRING_RST =>
+                        if time_now_us(0) = '0' then
+                            wait_cnt <= wait_cnt + 1;
+                        end if; 
+
+                        if wait_cnt = 63 then 
+                            fsm <= SEND_CTRL_PORT_MODE_ENABLE;
+                        end if;
                     
                     when SEND_CTRL_PORT_MODE_ENABLE => 
                         if busy = '0' then
