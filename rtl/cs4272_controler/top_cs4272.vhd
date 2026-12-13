@@ -109,7 +109,7 @@ begin
         wr_data         => s_wr_data,
         busy            => s_busy, 
         done            => s_done,
-        rd_data         => open,
+        rd_data         => s_rd_data,
         err             => s_err
     );
 

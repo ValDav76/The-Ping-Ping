@@ -27,7 +27,7 @@ entity CS4272_init is
 
         busy            : in std_logic;
         done            : in std_logic;
-        rd_data         : out std_logic_vector(7 downto 0);
+        rd_data         : in std_logic_vector(7 downto 0);
         err             : in std_logic
     ); 
 end entity;
@@ -42,6 +42,8 @@ architecture rtl of CS4272_init is
         WAIT_CTRL_PORT_MODE_ENABLE,
         ERROR_INIT, 
         WAIT_PWR_UP,
+        SEND_CHIP_ID,
+        WAIT_CHIP_ID,
         END_INIT
     );
 
@@ -124,7 +126,29 @@ begin
                     when WAIT_PWR_UP => 
                         if time_now_us = G_DELAY_PWR_UP_SEQ-1 then 
                             done_init <= '1'; 
-                            fsm <= END_INIT; 
+                            fsm <= SEND_CHIP_ID; 
+                        end if;
+
+                    when SEND_CHIP_ID =>
+                        if busy = '0' then
+                            req      <= '1'; 
+                            rw       <= '0'; 
+                            reg_addr <= X"08";
+                            fsm      <= WAIT_CHIP_ID;
+                        end if; 
+                    
+                    when WAIT_CHIP_ID => 
+
+                        if err = '1' then 
+                            fsm <= ERROR_INIT;
+                        end if;
+
+                        if done = '1' then
+                            if rd_data = X"00" then
+                                fsm <= END_INIT;
+                            else 
+                                fsm <= ERROR_INIT;
+                            end if;
                         end if;
 
                     when ERROR_INIT =>
