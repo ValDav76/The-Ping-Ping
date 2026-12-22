@@ -36,6 +36,9 @@ sources_hdl:
 
     - file: rtl/I2S/I2S_CLK/i2s_clk.vhd
       library: I2S_LIB
+      
+    - file: rtl/I2S/I2S_core/i2s_receiver.vhd
+      library: I2S_LIB
 
     - file: rtl/system_timer/system_timer.vhd
       library: SYSTEM_TIMER_LIB
@@ -73,6 +76,9 @@ sources_hdl:
 
     - file: sim/top_cs4272_tb/wrapper_top_cs4272.vhd
       library: CS4272_LIB
+      
+    - file: sim/i2s_rcv_tb/wrapper_i2s_rcv_tb.vhd
+      library: I2S_LIB
 
   synthesis:
     - file: rtl/clock/mmcm_clock.vhd
@@ -82,7 +88,6 @@ simulation:
   - name: i2c_seq_tb
     top: tb_top_i2c_seq
     top_lib: I2C_LIB
-
 
   - name: uart_debug_tb
     top: wrapper_uart_debug_tb
@@ -100,6 +105,10 @@ simulation:
     generics:
       G_SIM: true
       G_CAP_MSG_DEBUG: 10000
+      
+  - name: i2s_rcv_tb
+    top: wrapper_i2s_rcv_tb
+    top_lib: I2S_LIB
 
 
 constraints:

@@ -26,3 +26,6 @@ work-obj*.cf
 #sigasi
 .project
 .library_mapping.xml
+
+#vivado
+*.tsm
