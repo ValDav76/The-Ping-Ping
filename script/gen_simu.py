@@ -185,6 +185,7 @@ def makefile_content(simulation, sources, project_root, simulation_dir):
     lines.extend(
         [
             "EXTRA_ARGS += --std=08",
+            "SIM_ARGS += --vcd=waves.vcd",
             "",
             "include $(shell cocotb-config --makefiles)/Makefile.sim",
             "",
