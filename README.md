@@ -12,7 +12,8 @@
 │       └── wrapper_top_i2c_seq.vhd
 ├── script/
 │   ├── gen_simu.py       # Generates one Cocotb Makefile per simulation
-│   └── gen_library_mapping.py  # Generates the Sigasi library mapping
+│   ├── gen_library_mapping.py  # Generates the Sigasi library mapping
+│   └── gen_vivado.py     # Generates a Vivado project Tcl script
 └── make_simu/             # Generated Makefiles and simulation build output
     └── <simulation>/
         └── Makefile
@@ -106,4 +107,24 @@ generate its mapping alongside it:
 
 ```bash
 gen-library-mapping path/to/project.yaml
+```
+
+## Generate the Vivado project script
+
+Generate and run a Tcl script that creates a Vivado project for the Digilent
+CMOD A7-35T:
+
+```bash
+gen-vivado
+vivado -mode batch -source vivado-project/vivado_project.tcl
+```
+
+The script uses the HDL source groups and library assignments in
+`project.yaml`. Common sources are added to both synthesis and simulation,
+synthesis-only sources to the synthesis fileset, and simulation-only sources
+to the simulation fileset. The configured XDC is added to the constraints
+fileset. Pass a different YAML file or output path when needed:
+
+```bash
+gen-vivado path/to/project.yaml --output path/to/project.tcl
 ```

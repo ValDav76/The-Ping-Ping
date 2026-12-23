@@ -29,3 +29,5 @@ work-obj*.cf
 
 #vivado
 *.tsm
+vivado-project/
+vivado/

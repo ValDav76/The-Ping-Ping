@@ -2,7 +2,7 @@
 project:
   name: The-Ping-Ping
   standard: "08"
-  top: ping_ping_top
+  top: top_ping_ping
 
 sources_hdl:
 

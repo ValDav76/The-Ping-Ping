@@ -12,7 +12,8 @@ dependencies = ["PyYAML>=6.0"]
 [project.scripts]
 gen-simu = "gen_simu:main"
 gen-library-mapping = "gen_library_mapping:main"
+gen-vivado = "gen_vivado:main"
 
 [tool.setuptools]
 package-dir = {"" = "script"}
-py-modules = ["gen_simu", "gen_library_mapping"]
+py-modules = ["gen_simu", "gen_library_mapping", "gen_vivado"]
