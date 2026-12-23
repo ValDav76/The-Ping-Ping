@@ -4,13 +4,14 @@
 import argparse
 import os
 import re
+import subprocess
 from pathlib import Path
 
 import yaml
 
 
 IDENTIFIER = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
-PROJECT_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_-]*$")
+PROJECT_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_.-]*$")
 FPGA_PART = "xc7a35tcpg236-1"
 SOURCE_GROUPS = ("common", "synthesis", "simulation")
 
@@ -120,8 +121,33 @@ def load_project(project_file):
     return name, top, groups, constraint_paths
 
 
+def tagged_project_name(base_name, project_root):
+    try:
+        result = subprocess.run(
+            ["git", "describe", "--tags", "--abbrev=0"],
+            cwd=project_root,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+    except FileNotFoundError as error:
+        raise ValueError("Git is required to determine the project tag") from error
+    except subprocess.CalledProcessError as error:
+        raise ValueError(
+            f"could not determine a Git tag in '{project_root}'; "
+            "ensure the repository has fetched tags"
+        ) from error
+
+    tag = result.stdout.strip()
+    project_name = f"{base_name}-{tag}"
+    if not tag or not PROJECT_NAME.fullmatch(project_name):
+        raise ValueError(f"Git tag '{tag}' is not valid in a Vivado project name")
+    return project_name
+
+
 def tcl_content(project_file, output_file):
     name, top, groups, constraints = load_project(project_file)
+    name = tagged_project_name(name, project_file.parent)
     project_root_relative = Path(
         os.path.relpath(project_file.parent, output_file.parent)
     ).as_posix()

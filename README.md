@@ -123,7 +123,9 @@ The script uses the HDL source groups and library assignments in
 `project.yaml`. Common sources are added to both synthesis and simulation,
 synthesis-only sources to the synthesis fileset, and simulation-only sources
 to the simulation fileset. The configured XDC is added to the constraints
-fileset. Pass a different YAML file or output path when needed:
+fileset. The Vivado project name appends the nearest Git tag to the configured
+project name (for example, `The-Ping-Ping-v0.1.2`), so make sure the repository
+has its tags fetched. Pass a different YAML file or output path when needed:
 
 ```bash
 gen-vivado path/to/project.yaml --output path/to/project.tcl
